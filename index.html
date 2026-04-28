@@ -312,6 +312,7 @@
         0 24px 80px rgba(69, 102, 160, 0.14),
         0 8px 24px rgba(102, 127, 173, 0.08);
       padding: clamp(20px, 4vw, 34px);
+      animation: loaderPanelIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .loader-panel::before {
       content: '';
@@ -328,6 +329,7 @@
       margin-bottom: 12px;
       position: relative;
       z-index: 1;
+      animation: loaderChildIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both 0.08s;
     }
     .loader-phase {
       display: inline-flex;
@@ -367,6 +369,7 @@
       position: relative;
       z-index: 1;
       max-width: 11ch;
+      animation: loaderChildIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both 0.16s;
     }
     .loader-sub {
       font-size: 0.96rem;
@@ -376,6 +379,7 @@
       z-index: 1;
       max-width: 560px;
       min-height: 1.6em;
+      animation: loaderChildIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both 0.24s;
     }
     .loader-visual {
       position: relative;
@@ -391,6 +395,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      animation: loaderChildIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both 0.3s;
     }
     .loader-visual::before {
       content: '';
@@ -490,6 +495,7 @@
       position: relative;
       z-index: 1;
       margin-top: 18px;
+      animation: loaderChildIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both 0.38s;
     }
     .loader-progress-bar {
       width: 100%;
@@ -523,7 +529,7 @@
       background: rgba(255,255,255,0.56);
       border: 1px solid rgba(143, 169, 219, 0.14);
       box-shadow: 0 6px 18px rgba(126, 154, 213, 0.06);
-      animation: fadeInLine 0.35s ease;
+      animation: fadeInLine 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .boot-line-phase {
       font-family: var(--font-display);
@@ -540,7 +546,25 @@
       line-height: 1.5;
     }
     @keyframes fadeInLine {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Loader entrance animations */
+    @keyframes loaderPanelIn {
+      from { opacity: 0; transform: translateY(32px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes loaderChildIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Triggered via JS on dynamic flavor-text updates */
+    .loader-text-fade {
+      animation: loaderTextFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+    @keyframes loaderTextFade {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -561,7 +585,7 @@
     }
     .loader-rescue.visible { display: grid; }
     @keyframes rescueFadeIn {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(22px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .loader-rescue .rescue-title {
@@ -616,19 +640,19 @@
         -webkit-overflow-scrolling: touch;
       }
       .loader-shell { width: 100%; }
-      .loader-panel { border-radius: 20px; padding: 16px; }
+      .loader-panel { border-radius: 22px; padding: 18px; }
       .loader-topline { align-items: flex-start; flex-direction: column; gap: 8px; margin-bottom: 8px; }
-      .loader-title { max-width: none; font-size: 1.5rem; margin-bottom: 6px; }
-      .loader-sub { font-size: 0.875rem; }
-      .loader-visual { min-height: 160px; padding: 14px; margin-top: 14px; }
-      .neural-core { width: 80px; height: 80px; }
-      .neural-core-dot { width: 18px; height: 18px; }
+      .loader-title { max-width: none; font-size: 1.6rem; margin-bottom: 6px; }
+      .loader-sub { font-size: 0.9rem; }
+      .loader-visual { min-height: 280px; padding: 16px; margin-top: 16px; }
+      .neural-core { width: 96px; height: 96px; }
+      .neural-core-dot { width: 20px; height: 20px; }
       .loader-stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); left: 10px; right: 10px; bottom: 10px; gap: 6px; }
       .loader-stat { padding: 6px 8px; border-radius: 10px; }
-      .loader-stat-value { font-size: 0.82rem; }
-      .loader-stat-label { font-size: 0.62rem; }
-      .loader-progress { margin-top: 12px; }
-      .loader-rescue { margin-top: 14px; padding: 14px; }
+      .loader-stat-value { font-size: 0.8rem; }
+      .loader-stat-label { font-size: 0.58rem; }
+      .loader-progress { margin-top: 14px; }
+      .loader-rescue { margin-top: 16px; padding: 16px; }
       .loader-rescue-actions { flex-direction: column; }
       .loader-rescue .btn-rescue { width: 100%; }
     }
