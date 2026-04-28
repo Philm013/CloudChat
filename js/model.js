@@ -26,13 +26,13 @@ function updateLoaderCopy(phase, detail = phase) {
   if (phaseEl) {
     phaseEl.textContent = phase;
     phaseEl.classList.remove('loader-text-fade');
-    void phaseEl.offsetWidth;
+    void phaseEl.offsetWidth; // force reflow to restart the animation
     phaseEl.classList.add('loader-text-fade');
   }
   if (messageEl) {
     messageEl.innerText = detail;
     messageEl.classList.remove('loader-text-fade');
-    void messageEl.offsetWidth;
+    void messageEl.offsetWidth; // force reflow to restart the animation
     messageEl.classList.add('loader-text-fade');
   }
 }
