@@ -23,8 +23,18 @@ function easeOutCubic(value) {
 function updateLoaderCopy(phase, detail = phase) {
   const phaseEl = document.getElementById('loader-phase');
   const messageEl = document.getElementById('loader-msg');
-  if (phaseEl) phaseEl.textContent = phase;
-  if (messageEl) messageEl.innerText = detail;
+  if (phaseEl) {
+    phaseEl.textContent = phase;
+    phaseEl.classList.remove('loader-text-fade');
+    void phaseEl.offsetWidth; // force reflow to restart the animation
+    phaseEl.classList.add('loader-text-fade');
+  }
+  if (messageEl) {
+    messageEl.innerText = detail;
+    messageEl.classList.remove('loader-text-fade');
+    void messageEl.offsetWidth; // force reflow to restart the animation
+    messageEl.classList.add('loader-text-fade');
+  }
 }
 
 function updateRescueCopy(title, detail) {
